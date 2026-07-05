@@ -1,15 +1,43 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        Scanner sc = new Scanner(System.in);
+        StudentManagement obj = new StudentManagement();
+        System.out.println("==========Welcome to Student Management System==========");
+        boolean isTrue = true;
+        int ch;
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+        while (isTrue) {
+            System.out.println("1: Enroll a student.");
+            System.out.println("2: Remove a student.");
+            System.out.println("3: View a student.");
+            System.out.println("4: Search a student");
+            System.out.println("5: Edit student information.");
+            System.out.println("0: Exit");
+
+            ch = sc.nextInt();
+            sc.nextLine();
+
+            switch (ch) {
+                case 1 -> {
+                    obj.addStudent(sc);
+                }
+                case 2 -> {
+                    obj.removeStudent(sc);
+                }
+                case 3 -> {
+                    obj.viewStudent(sc);
+                }
+                case 4 -> {
+                    System.out.println("Feature is being planned.");
+                }
+                case 5 -> {
+                    System.out.println("Feature coming soon!");
+                }
+                case 0 -> isTrue = false;
+                default -> System.out.println("Enter a valid option.");
+            }
         }
     }
 }
